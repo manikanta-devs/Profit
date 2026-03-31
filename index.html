@@ -1,0 +1,2468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Stock Market Education Platform | Advanced Trading Concepts</title>
+    
+    <style>
+        /* ========================================
+           FONT IMPORTS
+        ======================================== */
+        @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap');
+        
+        /* ========================================
+           CSS RESET & BASE
+        ======================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* ========================================
+           CSS VARIABLES
+        ======================================== */
+        :root {
+            /* Color Palette */
+            --bg-primary: #0a0d1a;
+            --bg-secondary: #0f1421;
+            --bg-tertiary: #151b2e;
+            --accent-primary: #0ea5e9;
+            --accent-secondary: #8b5cf6;
+            --accent-success: #10b981;
+            --accent-danger: #ef4444;
+            --accent-warning: #f59e0b;
+            --text-primary: #f8fafc;
+            --text-secondary: #cbd5e1;
+            --text-muted: #64748b;
+            --border-color: rgba(148, 163, 184, 0.1);
+            --glass-bg: rgba(255, 255, 255, 0.02);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            
+            /* Shadows & Effects */
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            --glow-primary: 0 0 20px rgba(14, 165, 233, 0.3);
+            --glow-secondary: 0 0 20px rgba(139, 92, 246, 0.3);
+            
+            /* Spacing */
+            --spacing-xs: 0.5rem;
+            --spacing-sm: 1rem;
+            --spacing-md: 1.5rem;
+            --spacing-lg: 2rem;
+            --spacing-xl: 3rem;
+            --spacing-2xl: 4rem;
+        }
+
+        /* ========================================
+           GLOBAL STYLES
+        ======================================== */
+        body {
+            font-family: 'IBM Plex Sans', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.7;
+            overflow-x: hidden;
+            font-size: 16px;
+        }
+
+        /* Animated background gradient */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 15% 20%, rgba(14, 165, 233, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 85% 80%, rgba(139, 92, 246, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 50% 50%, rgba(16, 185, 129, 0.05) 0%, transparent 50%);
+            z-index: -1;
+            animation: gradientFloat 30s ease infinite;
+        }
+
+        @keyframes gradientFloat {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.6; }
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 12px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-secondary);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, var(--accent-primary), var(--accent-secondary));
+            border-radius: 6px;
+        }
+
+        /* ========================================
+           NAVIGATION BAR
+        ======================================== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(10, 13, 26, 0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-color);
+            padding: 1rem 2rem;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .navbar.scrolled {
+            background: rgba(10, 13, 26, 0.95);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent-primary);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--text-primary);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* ========================================
+           HERO SECTION
+        ======================================== */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 6rem 2rem 4rem;
+            overflow: hidden;
+        }
+
+        .hero-grid {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(148, 163, 184, 0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(148, 163, 184, 0.02) 1px, transparent 1px);
+            background-size: 50px 50px;
+            opacity: 0.5;
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            position: relative;
+            z-index: 2;
+            text-align: center;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            color: var(--accent-primary);
+            margin-bottom: 2rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 6vw, 5rem);
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            line-height: 1.1;
+            background: linear-gradient(135deg, var(--text-primary), var(--text-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-highlight {
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-description {
+            font-size: clamp(1.1rem, 2vw, 1.3rem);
+            color: var(--text-secondary);
+            max-width: 800px;
+            margin: 0 auto 3rem;
+            line-height: 1.8;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-top: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            font-family: 'JetBrains Mono', monospace;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-top: 0.5rem;
+        }
+
+        /* ========================================
+           SECTION CONTAINER
+        ======================================== */
+        .section {
+            padding: 5rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-badge {
+            display: inline-block;
+            padding: 0.4rem 1rem;
+            background: rgba(14, 165, 233, 0.1);
+            border: 1px solid rgba(14, 165, 233, 0.3);
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            color: var(--accent-primary);
+            margin-bottom: 1rem;
+            letter-spacing: 1px;
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .section-description {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* ========================================
+           CONCEPT CARDS
+        ======================================== */
+        .concepts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .concept-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 2.5rem;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .concept-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(14, 165, 233, 0.05), rgba(139, 92, 246, 0.05));
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .concept-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-primary);
+            box-shadow: 0 20px 40px rgba(14, 165, 233, 0.2);
+        }
+
+        .concept-card:hover::before {
+            opacity: 1;
+        }
+
+        .card-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            margin-bottom: 1.5rem;
+        }
+
+        .card-icon {
+            width: 70px;
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            border-radius: 14px;
+            font-size: 2rem;
+            box-shadow: var(--glow-primary);
+        }
+
+        .card-badge {
+            padding: 0.3rem 0.8rem;
+            background: rgba(14, 165, 233, 0.1);
+            border: 1px solid rgba(14, 165, 233, 0.3);
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .card-title {
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+
+        .card-description {
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .card-formula {
+            background: rgba(14, 165, 233, 0.05);
+            border: 1px solid rgba(14, 165, 233, 0.2);
+            border-radius: 8px;
+            padding: 1rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.9rem;
+            color: var(--accent-primary);
+            margin-bottom: 1rem;
+        }
+
+        .card-details {
+            list-style: none;
+            margin-top: 1.5rem;
+        }
+
+        .card-details li {
+            padding: 0.5rem 0;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: flex-start;
+            gap: 0.5rem;
+        }
+
+        .card-details li::before {
+            content: '→';
+            color: var(--accent-primary);
+            font-weight: 700;
+        }
+
+        /* ========================================
+           CALCULATORS SECTION
+        ======================================== */
+        .calculators-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .calculator-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 2.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .calculator-header {
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .calculator-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .calculator-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .calculator-subtitle {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .input-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .input-label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 0.9rem 1.2rem;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            color: var(--text-primary);
+            font-size: 1rem;
+            font-family: 'IBM Plex Sans', sans-serif;
+            transition: all 0.3s ease;
+        }
+
+        .input-field:focus {
+            outline: none;
+            border-color: var(--accent-primary);
+            background: rgba(255, 255, 255, 0.05);
+            box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.1);
+        }
+
+        .calc-button {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            border: none;
+            border-radius: 8px;
+            color: var(--text-primary);
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 1rem;
+        }
+
+        .calc-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(14, 165, 233, 0.3);
+        }
+
+        .result-box {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background: rgba(14, 165, 233, 0.05);
+            border: 2px solid var(--accent-primary);
+            border-radius: 12px;
+            text-align: center;
+            opacity: 0;
+            transform: scale(0.95);
+            transition: all 0.4s ease;
+        }
+
+        .result-box.show {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .result-label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+        }
+
+        .result-value {
+            font-size: 2rem;
+            font-weight: 700;
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--accent-primary);
+        }
+
+        .result-value.profit {
+            color: var(--accent-success);
+        }
+
+        .result-value.loss {
+            color: var(--accent-danger);
+        }
+
+        .result-breakdown {
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border-color);
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            text-align: left;
+        }
+
+        .breakdown-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.5rem;
+        }
+
+        .breakdown-label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .breakdown-value {
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        /* ========================================
+           TRADING STRATEGIES
+        ======================================== */
+        .strategy-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .strategy-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .strategy-card:hover {
+            border-color: var(--accent-primary);
+            transform: translateY(-5px);
+        }
+
+        .strategy-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .strategy-number {
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            border-radius: 12px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .strategy-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+
+        .strategy-description {
+            color: var(--text-secondary);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .strategy-points {
+            list-style: none;
+        }
+
+        .strategy-points li {
+            padding: 0.5rem 0;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: flex-start;
+            gap: 0.5rem;
+        }
+
+        .strategy-points li::before {
+            content: '✓';
+            color: var(--accent-success);
+            font-weight: 700;
+        }
+
+        /* ========================================
+           VISUAL CHARTS
+        ======================================== */
+        .chart-container {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .chart-header {
+            margin-bottom: 2rem;
+        }
+
+        .chart-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .chart-subtitle {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .risk-matrix {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .risk-level {
+            padding: 1.5rem;
+            border-radius: 12px;
+            text-align: center;
+            border: 2px solid;
+            transition: transform 0.3s ease;
+        }
+
+        .risk-level:hover {
+            transform: scale(1.05);
+        }
+
+        .risk-low {
+            background: rgba(16, 185, 129, 0.1);
+            border-color: var(--accent-success);
+        }
+
+        .risk-medium {
+            background: rgba(245, 158, 11, 0.1);
+            border-color: var(--accent-warning);
+        }
+
+        .risk-high {
+            background: rgba(239, 68, 68, 0.1);
+            border-color: var(--accent-danger);
+        }
+
+        .risk-title {
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .risk-percentage {
+            font-size: 2rem;
+            font-weight: 700;
+            font-family: 'JetBrains Mono', monospace;
+            margin-bottom: 0.5rem;
+        }
+
+        .risk-description {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        /* ========================================
+           COMPARISON TABLE
+        ======================================== */
+        .comparison-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            overflow: hidden;
+        }
+
+        .comparison-table thead {
+            background: rgba(14, 165, 233, 0.1);
+        }
+
+        .comparison-table th {
+            padding: 1.2rem;
+            text-align: left;
+            font-weight: 600;
+            color: var(--text-primary);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .comparison-table td {
+            padding: 1.2rem;
+            color: var(--text-secondary);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .comparison-table tbody tr:hover {
+            background: rgba(14, 165, 233, 0.05);
+        }
+
+        .comparison-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .table-badge {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .badge-long {
+            background: rgba(16, 185, 129, 0.2);
+            color: var(--accent-success);
+        }
+
+        .badge-short {
+            background: rgba(239, 68, 68, 0.2);
+            color: var(--accent-danger);
+        }
+
+        /* ========================================
+           TIMELINE / FLOW
+        ======================================== */
+        .timeline {
+            position: relative;
+            padding: 2rem 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(180deg, var(--accent-primary), var(--accent-secondary));
+            transform: translateX(-50%);
+        }
+
+        .timeline-item {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .timeline-item:nth-child(odd) {
+            flex-direction: row;
+        }
+
+        .timeline-item:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .timeline-content {
+            flex: 1;
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            padding: 1.5rem;
+        }
+
+        .timeline-number {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            border-radius: 50%;
+            font-weight: 700;
+            font-family: 'JetBrains Mono', monospace;
+            box-shadow: 0 0 0 8px var(--bg-primary);
+        }
+
+        .timeline-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-description {
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+
+        /* ========================================
+           KEY METRICS DASHBOARD
+        ======================================== */
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .metric-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .metric-card:hover {
+            border-color: var(--accent-primary);
+            transform: translateY(-3px);
+        }
+
+        .metric-label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.5rem;
+        }
+
+        .metric-value {
+            font-size: 2rem;
+            font-weight: 700;
+            font-family: 'JetBrains Mono', monospace;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .metric-change {
+            font-size: 0.85rem;
+            margin-top: 0.5rem;
+        }
+
+        .positive {
+            color: var(--accent-success);
+        }
+
+        .negative {
+            color: var(--accent-danger);
+        }
+
+        /* ========================================
+           FAQ / ACCORDION
+        ======================================== */
+        .faq-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            margin-bottom: 1rem;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .faq-question {
+            padding: 1.5rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .faq-question:hover {
+            background: rgba(14, 165, 233, 0.05);
+        }
+
+        .faq-icon {
+            font-size: 1.5rem;
+            transition: transform 0.3s ease;
+        }
+
+        .faq-item.active .faq-icon {
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease, padding 0.3s ease;
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 500px;
+            padding: 0 1.5rem 1.5rem;
+        }
+
+        /* ========================================
+           FOOTER
+        ======================================== */
+        .footer {
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border-color);
+            padding: 3rem 2rem;
+            margin-top: 5rem;
+        }
+
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+        }
+
+        .footer-section h3 {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-primary);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            margin-top: 2rem;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-muted);
+        }
+
+        /* ========================================
+           RESPONSIVE DESIGN
+        ======================================== */
+        @media (max-width: 1024px) {
+            .nav-links {
+                display: none;
+            }
+
+            .timeline::before {
+                left: 20px;
+            }
+
+            .timeline-item {
+                flex-direction: column !important;
+                align-items: flex-start;
+                padding-left: 60px;
+            }
+
+            .timeline-number {
+                left: 20px;
+            }
+
+            .timeline-content {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-stats {
+                gap: 2rem;
+            }
+
+            .concepts-grid,
+            .calculators-container,
+            .strategy-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .risk-matrix {
+                grid-template-columns: 1fr;
+            }
+
+            .comparison-table {
+                font-size: 0.85rem;
+            }
+
+            .comparison-table th,
+            .comparison-table td {
+                padding: 0.8rem;
+            }
+        }
+
+        /* ========================================
+           ANIMATIONS
+        ======================================== */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            opacity: 0;
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        .fade-in-delay-1 { animation-delay: 0.1s; }
+        .fade-in-delay-2 { animation-delay: 0.2s; }
+        .fade-in-delay-3 { animation-delay: 0.3s; }
+        .fade-in-delay-4 { animation-delay: 0.4s; }
+        .fade-in-delay-5 { animation-delay: 0.5s; }
+        .fade-in-delay-6 { animation-delay: 0.6s; }
+
+        /* Chart animation */
+        .bar-chart {
+            display: flex;
+            align-items: flex-end;
+            gap: 1rem;
+            height: 200px;
+            padding: 2rem;
+        }
+
+        .bar {
+            flex: 1;
+            background: linear-gradient(180deg, var(--accent-primary), var(--accent-secondary));
+            border-radius: 8px 8px 0 0;
+            position: relative;
+            transition: transform 0.3s ease;
+            animation: growBar 1s ease forwards;
+            transform-origin: bottom;
+        }
+
+        @keyframes growBar {
+            from { transform: scaleY(0); }
+            to { transform: scaleY(1); }
+        }
+
+        .bar:hover {
+            transform: scaleY(1.05);
+        }
+
+        .bar-label {
+            position: absolute;
+            bottom: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            white-space: nowrap;
+        }
+
+        .bar-value {
+            position: absolute;
+            top: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ========================================
+         NAVIGATION
+    ======================================== -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="logo">📊 TradeMaster Pro</div>
+            <ul class="nav-links">
+                <li><a href="#concepts">Concepts</a></li>
+                <li><a href="#calculators">Calculators</a></li>
+                <li><a href="#strategies">Strategies</a></li>
+                <li><a href="#analysis">Analysis</a></li>
+                <li><a href="#faq">FAQ</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- ========================================
+         HERO SECTION
+    ======================================== -->
+    <section class="hero">
+        <div class="hero-grid"></div>
+        <div class="hero-content">
+            <div class="hero-badge">Professional Trading Education</div>
+            <h1>
+                Master <span class="hero-highlight">Stock Market</span><br>
+                Trading Fundamentals
+            </h1>
+            <p class="hero-description">
+                Comprehensive educational platform covering essential trading concepts, risk management strategies, 
+                technical analysis, and professional trading methodologies for institutional-grade market understanding.
+            </p>
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <div class="stat-number">15+</div>
+                    <div class="stat-label">Core Concepts</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">8</div>
+                    <div class="stat-label">Calculators</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">12</div>
+                    <div class="stat-label">Strategies</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">100%</div>
+                    <div class="stat-label">Professional</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================
+         CORE CONCEPTS SECTION
+    ======================================== -->
+    <section class="section" id="concepts">
+        <div class="section-header">
+            <span class="section-badge">Foundation</span>
+            <h2 class="section-title">Core Trading Concepts</h2>
+            <p class="section-description">
+                Essential knowledge every trader must master before entering the market
+            </p>
+        </div>
+
+        <div class="concepts-grid">
+            <!-- Profit Concept -->
+            <div class="concept-card fade-in fade-in-delay-1">
+                <div class="card-header">
+                    <div class="card-icon">📈</div>
+                    <div class="card-badge">Essential</div>
+                </div>
+                <h3 class="card-title">Profit & Returns</h3>
+                <p class="card-description">
+                    Profit represents the positive financial gain realized when an asset is sold at a price higher 
+                    than its purchase cost. Understanding profit calculation is fundamental to evaluating trading performance.
+                </p>
+                <div class="card-formula">
+                    Profit = Selling Price - Purchase Price<br>
+                    Return % = (Profit / Purchase Price) × 100
+                </div>
+                <ul class="card-details">
+                    <li>Calculate absolute dollar profit for position sizing</li>
+                    <li>Use percentage returns for performance comparison</li>
+                    <li>Account for transaction fees and commissions</li>
+                    <li>Track realized vs unrealized gains</li>
+                </ul>
+            </div>
+
+            <!-- Loss Concept -->
+            <div class="concept-card fade-in fade-in-delay-2">
+                <div class="card-header">
+                    <div class="card-icon">📉</div>
+                    <div class="card-badge">Essential</div>
+                </div>
+                <h3 class="card-title">Loss Management</h3>
+                <p class="card-description">
+                    Loss occurs when an asset is sold below its purchase price. Professional traders understand that 
+                    losses are inevitable and focus on minimizing their impact through disciplined risk management.
+                </p>
+                <div class="card-formula">
+                    Loss = Purchase Price - Selling Price<br>
+                    Loss % = (Loss / Purchase Price) × 100
+                </div>
+                <ul class="card-details">
+                    <li>Accept losses as part of trading psychology</li>
+                    <li>Never let losses exceed predetermined limits</li>
+                    <li>Use stop-loss orders to automate protection</li>
+                    <li>Analyze losing trades to improve strategy</li>
+                </ul>
+            </div>
+
+            <!-- Stop Loss -->
+            <div class="concept-card fade-in fade-in-delay-3">
+                <div class="card-header">
+                    <div class="card-icon">🛡️</div>
+                    <div class="card-badge">Critical</div>
+                </div>
+                <h3 class="card-title">Stop Loss Orders</h3>
+                <p class="card-description">
+                    A stop-loss order is an automated instruction to sell a security when it reaches a specified price, 
+                    limiting potential losses. This is the primary tool for risk control in trading.
+                </p>
+                <div class="card-formula">
+                    Stop Loss Price = Entry Price × (1 - Max Loss %)<br>
+                    Example: $100 entry, 5% stop = $95
+                </div>
+                <ul class="card-details">
+                    <li>Set stops based on technical levels, not emotions</li>
+                    <li>Use trailing stops to lock in profits</li>
+                    <li>Account for volatility when placing stops</li>
+                    <li>Never move stop loss further from entry</li>
+                </ul>
+            </div>
+
+            <!-- Risk Management -->
+            <div class="concept-card fade-in fade-in-delay-4">
+                <div class="card-header">
+                    <div class="card-icon">⚖️</div>
+                    <div class="card-badge">Core</div>
+                </div>
+                <h3 class="card-title">Risk Management</h3>
+                <p class="card-description">
+                    Risk management encompasses all strategies and techniques used to identify, assess, and mitigate 
+                    potential losses. It's the cornerstone of long-term trading success.
+                </p>
+                <div class="card-formula">
+                    Position Size = (Account Risk $ / Price Risk $)<br>
+                    Max Risk Per Trade = Account Balance × 1-2%
+                </div>
+                <ul class="card-details">
+                    <li>Never risk more than 1-2% per trade</li>
+                    <li>Diversify across uncorrelated assets</li>
+                    <li>Maintain adequate cash reserves</li>
+                    <li>Use position sizing formulas consistently</li>
+                </ul>
+            </div>
+
+            <!-- Support & Resistance -->
+            <div class="concept-card fade-in fade-in-delay-5">
+                <div class="card-header">
+                    <div class="card-icon">🎯</div>
+                    <div class="card-badge">Technical</div>
+                </div>
+                <h3 class="card-title">Support & Resistance</h3>
+                <p class="card-description">
+                    Support represents price levels where buying pressure overcomes selling pressure, preventing further decline. 
+                    Resistance is where selling pressure prevents further price increases.
+                </p>
+                <div class="card-formula">
+                    Support: Price Floor (Buyers Enter)<br>
+                    Resistance: Price Ceiling (Sellers Enter)
+                </div>
+                <ul class="card-details">
+                    <li>Identify levels using historical price action</li>
+                    <li>Use multiple timeframes for confirmation</li>
+                    <li>Support becomes resistance when broken</li>
+                    <li>Volume validates support/resistance strength</li>
+                </ul>
+            </div>
+
+            <!-- Market Trends -->
+            <div class="concept-card fade-in fade-in-delay-6">
+                <div class="card-header">
+                    <div class="card-icon">📊</div>
+                    <div class="card-badge">Analysis</div>
+                </div>
+                <h3 class="card-title">Market Trends</h3>
+                <p class="card-description">
+                    A trend is the general direction in which a market or asset price is moving. Professional traders 
+                    align positions with established trends to maximize probability of success.
+                </p>
+                <div class="card-formula">
+                    Uptrend: Higher Highs + Higher Lows<br>
+                    Downtrend: Lower Highs + Lower Lows
+                </div>
+                <ul class="card-details">
+                    <li>Trade in direction of primary trend</li>
+                    <li>Use moving averages to identify trends</li>
+                    <li>Recognize trend exhaustion signals</li>
+                    <li>"The trend is your friend until it ends"</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================
+         ADVANCED CONCEPTS
+    ======================================== -->
+    <section class="section">
+        <div class="section-header">
+            <span class="section-badge">Advanced</span>
+            <h2 class="section-title">Professional Trading Concepts</h2>
+            <p class="section-description">
+                Advanced methodologies for institutional-grade trading
+            </p>
+        </div>
+
+        <div class="concepts-grid">
+            <!-- Risk-Reward Ratio -->
+            <div class="concept-card">
+                <div class="card-header">
+                    <div class="card-icon">🎲</div>
+                    <div class="card-badge">Professional</div>
+                </div>
+                <h3 class="card-title">Risk-Reward Ratio</h3>
+                <p class="card-description">
+                    The ratio of potential profit to potential loss on a trade. Professional traders only take trades 
+                    with favorable risk-reward ratios, typically 1:2 or better.
+                </p>
+                <div class="card-formula">
+                    RR Ratio = Potential Profit / Potential Loss<br>
+                    Min Acceptable = 1:2 (risk $1 to make $2)
+                </div>
+                <ul class="card-details">
+                    <li>Calculate before entering every trade</li>
+                    <li>Minimum 1:2 ratio for swing trades</li>
+                    <li>Higher ratios allow lower win rates</li>
+                    <li>Exit if ratio becomes unfavorable</li>
+                </ul>
+            </div>
+
+            <!-- Position Sizing -->
+            <div class="concept-card">
+                <div class="card-header">
+                    <div class="card-icon">📐</div>
+                    <div class="card-badge">Professional</div>
+                </div>
+                <h3 class="card-title">Position Sizing</h3>
+                <p class="card-description">
+                    Position sizing determines how many shares or contracts to trade based on account size and risk tolerance. 
+                    Proper sizing prevents catastrophic losses.
+                </p>
+                <div class="card-formula">
+                    Shares = (Account × Risk%) / (Entry - Stop)<br>
+                    Example: ($100k × 1%) / ($50 - $48) = 500 shares
+                </div>
+                <ul class="card-details">
+                    <li>Use Kelly Criterion for optimal sizing</li>
+                    <li>Scale position based on conviction</li>
+                    <li>Account for volatility in calculation</li>
+                    <li>Never exceed 10% of portfolio in one trade</li>
+                </ul>
+            </div>
+
+            <!-- Volatility -->
+            <div class="concept-card">
+                <div class="card-header">
+                    <div class="card-icon">📈</div>
+                    <div class="card-badge">Advanced</div>
+                </div>
+                <h3 class="card-title">Volatility Analysis</h3>
+                <p class="card-description">
+                    Volatility measures price fluctuation magnitude. Understanding volatility helps in risk assessment, 
+                    stop placement, and position sizing decisions.
+                </p>
+                <div class="card-formula">
+                    ATR = Average True Range (14 periods)<br>
+                    Stop Distance = ATR × 2 (common practice)
+                </div>
+                <ul class="card-details">
+                    <li>High volatility requires wider stops</li>
+                    <li>Use ATR for dynamic stop placement</li>
+                    <li>Volatility clustering: high begets high</li>
+                    <li>VIX measures market fear/volatility</li>
+                </ul>
+            </div>
+
+            <!-- Liquidity -->
+            <div class="concept-card">
+                <div class="card-header">
+                    <div class="card-icon">💧</div>
+                    <div class="card-badge">Advanced</div>
+                </div>
+                <h3 class="card-title">Market Liquidity</h3>
+                <p class="card-description">
+                    Liquidity refers to how easily an asset can be bought or sold without affecting its price. 
+                    Trading liquid markets ensures efficient order execution.
+                </p>
+                <div class="card-formula">
+                    High Liquidity = Tight Spreads + High Volume<br>
+                    Measure: Average Daily Volume (ADV)
+                </div>
+                <ul class="card-details">
+                    <li>Trade stocks with ADV > 1M shares</li>
+                    <li>Check bid-ask spread before entry</li>
+                    <li>Illiquid stocks have wider slippage</li>
+                    <li>Exit liquidity matters more than entry</li>
+                </ul>
+            </div>
+
+            <!-- Technical Indicators -->
+            <div class="concept-card">
+                <div class="card-header">
+                    <div class="card-icon">📉</div>
+                    <div class="card-badge">Technical</div>
+                </div>
+                <h3 class="card-title">Technical Indicators</h3>
+                <p class="card-description">
+                    Mathematical calculations based on price, volume, or open interest data. Indicators help identify 
+                    trends, momentum, and potential reversal points.
+                </p>
+                <div class="card-formula">
+                    Common: RSI, MACD, Moving Averages<br>
+                    Use 2-3 indicators max (avoid clutter)
+                </div>
+                <ul class="card-details">
+                    <li>RSI for overbought/oversold conditions</li>
+                    <li>MACD for trend direction and momentum</li>
+                    <li>Moving averages for support/resistance</li>
+                    <li>Indicators lag price - use with caution</li>
+                </ul>
+            </div>
+
+            <!-- Market Psychology -->
+            <div class="concept-card">
+                <div class="card-header">
+                    <div class="card-icon">🧠</div>
+                    <div class="card-badge">Psychology</div>
+                </div>
+                <h3 class="card-title">Trading Psychology</h3>
+                <p class="card-description">
+                    The mental and emotional aspects of trading. Mastering psychology is often cited as 80% of trading success, 
+                    while strategy represents only 20%.
+                </p>
+                <div class="card-formula">
+                    Success = Strategy + Discipline + Psychology<br>
+                    Control emotions or they control you
+                </div>
+                <ul class="card-details">
+                    <li>Avoid revenge trading after losses</li>
+                    <li>Don't overtrade from FOMO (Fear of Missing Out)</li>
+                    <li>Maintain trading journal for self-awareness</li>
+                    <li>Take breaks after consecutive losses</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================
+         INTERACTIVE CALCULATORS
+    ======================================== -->
+    <section class="section" id="calculators">
+        <div class="section-header">
+            <span class="section-badge">Tools</span>
+            <h2 class="section-title">Professional Trading Calculators</h2>
+            <p class="section-description">
+                Essential tools for position sizing, risk calculation, and performance analysis
+            </p>
+        </div>
+
+        <div class="calculators-container">
+            <!-- Profit/Loss Calculator -->
+            <div class="calculator-card">
+                <div class="calculator-header">
+                    <div class="calculator-icon">💰</div>
+                    <h3 class="calculator-title">P&L Calculator</h3>
+                    <p class="calculator-subtitle">Calculate profit, loss, and returns</p>
+                </div>
+                <div class="input-group">
+                    <label class="input-label">Number of Shares</label>
+                    <input type="number" id="pl-shares" class="input-field" placeholder="e.g., 100" min="1">
+                </div>
+                <div class="input-group">
+                    <label class="input-label">Entry Price ($)</label>
+                    <input type="number" id="pl-entry" class="input-field" placeholder="e.g., 150.00" step="0.01">
+                </div>
+                <div class="input-group">
+                    <label class="input-label">Exit Price ($)</label>
+                    <input type="number" id="pl-exit" class="input-field" placeholder="e.g., 165.00" step="0.01">
+                </div>
+                <button class="calc-button" onclick="calculatePL()">Calculate P&L</button>
+                <div class="result-box" id="pl-result">
+                    <div class="result-label">Net Result</div>
+                    <div class="result-value" id="pl-value">$0.00</div>
+                    <div class="result-breakdown">
+                        <div class="breakdown-item">
+                            <span class="breakdown-label">Total Cost:</span>
+                            <span class="breakdown-value" id="pl-cost">$0.00</span>
+                        </div>
+                        <div class="breakdown-item">
+                            <span class="breakdown-label">Total Revenue:</span>
+                            <span class="breakdown-value" id="pl-revenue">$0.00</span>
+                        </div>
+                        <div class="breakdown-item">
+                            <span class="breakdown-label">Return %:</span>
+                            <span class="breakdown-value" id="pl-percent">0.00%</span>
+                        </div>
+                        <div class="breakdown-item">
+                            <span class="breakdown-label">Per Share:</span>
+                            <span class="breakdown-value" id="pl-pershare">$0.00</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Position Sizing Calculator -->
+            <div class="calculator-card">
+                <div class="calculator-header">
+                    <div class="calculator-icon">📐</div>
+                    <h3 class="calculator-title">Position Sizer</h3>
+                    <p class="calculator-subtitle">Calculate optimal position size</p>
+                </div>
+                <div class="input-group">
+                    <label class="input-label">Account Balance ($)</label>
+                    <input type="number" id="ps-balance" class="input-field" placeholder="e.g., 100000" min="0">
+                </div>
+                <div class="input-group">
+                    <label class="input-label">Risk Per Trade (%)</label>
+                    <input type="number" id="ps-risk" class="input-field" placeholder="e.g., 1" min="0.1" max="5" step="0.1">
+                </div>
+                <div class="input-group">
+                    <label class="input-label">Entry Price ($)</label>
+                    <input type="number" id="ps-entry" class="input-field" placeholder="e.g., 50.00" step="0.01">
+                </div>
+                <div class="input-group">
+                    <label class="input-label">Stop Loss Price ($)</label>
+                    <input type="number" id="ps-stop" class="input-field" placeholder="e.g., 48.00" step="0.01">
+                </div>
+                <button class="calc-button" onclick="calculatePosition()">Calculate Position</button>
+                <div class="result-box" id="ps-result">
+                    <div class="result-label">Shares to Buy</div>
+                    <div class="result-value" id="ps-shares">0</div>
+                    <div class="result-breakdown">
+                        <div class="breakdown-item">
+                            <span class="breakdown-label">Risk Amount:</span>
+                            <span class="breakdown-value" id="ps-riskamt">$0.00</span>
+                        </div>
+                        <div class="breakdown-item">
+                            <span class="breakdown-label">Price Risk:</span>
+                            <span class="breakdown-value" id="ps-pricerisk">$0.00</span>
+                        </div>
+                        <div class="breakdown-item">
+                            <span class="breakdown-label">Total Cost:</span>
+                            <span class="breakdown-value" id="ps-cost">$0.00</span>
+                        </div>
+                        <div class="breakdown-item">
+                            <span class="breakdown-label">% of Portfolio:</span>
+                            <span class="breakdown-value" id="ps-portfolio">0.00%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Risk-Reward Calculator -->
+            <div class="calculator-card">
+                <div class="calculator-header">
+                    <div class="calculator-icon">🎲</div>
+                    <h3 class="calculator-title">Risk-Reward Ratio</h3>
+                    <p class="calculator-subtitle">Evaluate trade opportunity</p>
+                </div>
+                <div class="input-group">
+                    <label class="input-label">Entry Price ($)</label>
+                    <input type="number" id="rr-entry" class="input-field" placeholder="e.g., 100.00" step="0.01">
+                </div>
+                <div class="input-group">
+                    <label class="input-label">Stop Loss ($)</label>
+                    <input type="number" id="rr-stop" class="input-field" placeholder="e.g., 95.00" step="0.01">
+                </div>
+                <div class="input-group">
+                    <label class="input-label">Target Price ($)</label>
+                    <input type="number" id="rr-target" class="input-field" placeholder="e.g., 115.00" step="0.01">
+                </div>
+                <button class="calc-button" onclick="calculateRR()">Calculate Ratio</button>
+                <div class="result-box" id="rr-result">
+                    <div class="result-label">Risk-Reward Ratio</div>
+                    <div class="result-value" id="rr-ratio">1:0</div>
+                    <div class="result-breakdown">
+                        <div class="breakdown-item">
+                            <span class="breakdown-label">Risk Amount:</span>
+                            <span class="breakdown-value" id="rr-risk">$0.00</span>
+                        </div>
+                        <div class="breakdown-item">
+                            <span class="breakdown-label">Reward Amount:</span>
+                            <span class="breakdown-value" id="rr-reward">$0.00</span>
+                        </div>
+                        <div class="breakdown-item">
+                            <span class="breakdown-label">Risk %:</span>
+                            <span class="breakdown-value" id="rr-riskpct">0.00%</span>
+                        </div>
+                        <div class="breakdown-item">
+                            <span class="breakdown-label">Reward %:</span>
+                            <span class="breakdown-value" id="rr-rewardpct">0.00%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Break-Even Calculator -->
+            <div class="calculator-card">
+                <div class="calculator-header">
+                    <div class="calculator-icon">⚖️</div>
+                    <h3 class="calculator-title">Break-Even Analysis</h3>
+                    <p class="calculator-subtitle">Calculate recovery requirements</p>
+                </div>
+                <div class="input-group">
+                    <label class="input-label">Initial Investment ($)</label>
+                    <input type="number" id="be-initial" class="input-field" placeholder="e.g., 10000" min="0">
+                </div>
+                <div class="input-group">
+                    <label class="input-label">Current Value ($)</label>
+                    <input type="number" id="be-current" class="input-field" placeholder="e.g., 8000" min="0">
+                </div>
+                <button class="calc-button" onclick="calculateBreakEven()">Calculate Break-Even</button>
+                <div class="result-box" id="be-result">
+                    <div class="result-label">Gain Required to Break Even</div>
+                    <div class="result-value" id="be-percent">0.00%</div>
+                    <div class="result-breakdown">
+                        <div class="breakdown-item">
+                            <span class="breakdown-label">Current Loss:</span>
+                            <span class="breakdown-value" id="be-loss">$0.00</span>
+                        </div>
+                        <div class="breakdown-item">
+                            <span class="breakdown-label">Loss %:</span>
+                            <span class="breakdown-value" id="be-losspct">0.00%</span>
+                        </div>
+                        <div class="breakdown-item">
+                            <span class="breakdown-label">Needed Gain:</span>
+                            <span class="breakdown-value" id="be-gain">$0.00</span>
+                        </div>
+                        <div class="breakdown-item">
+                            <span class="breakdown-label">Target Value:</span>
+                            <span class="breakdown-value" id="be-target">$0.00</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================
+         RISK MANAGEMENT MATRIX
+    ======================================== -->
+    <section class="section">
+        <div class="section-header">
+            <span class="section-badge">Risk Management</span>
+            <h2 class="section-title">Professional Risk Framework</h2>
+            <p class="section-description">
+                Industry-standard risk allocation strategies
+            </p>
+        </div>
+
+        <div class="chart-container">
+            <div class="chart-header">
+                <h3 class="chart-title">Risk Level Matrix</h3>
+                <p class="chart-subtitle">Recommended risk allocation based on account size and experience</p>
+            </div>
+            <div class="risk-matrix">
+                <div class="risk-level risk-low">
+                    <div class="risk-title">Conservative</div>
+                    <div class="risk-percentage">0.5-1%</div>
+                    <div class="risk-description">Beginner traders, preservation focus</div>
+                </div>
+                <div class="risk-level risk-medium">
+                    <div class="risk-title">Moderate</div>
+                    <div class="risk-percentage">1-2%</div>
+                    <div class="risk-description">Experienced traders, balanced approach</div>
+                </div>
+                <div class="risk-level risk-high">
+                    <div class="risk-title">Aggressive</div>
+                    <div class="risk-percentage">2-3%</div>
+                    <div class="risk-description">Professional traders, high conviction</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="chart-container">
+            <div class="chart-header">
+                <h3 class="chart-title">Loss Recovery Requirements</h3>
+                <p class="chart-subtitle">Percentage gain needed to recover from percentage loss</p>
+            </div>
+            <div class="bar-chart">
+                <div class="bar" style="height: 11%;">
+                    <div class="bar-value">11%</div>
+                    <div class="bar-label">10% Loss</div>
+                </div>
+                <div class="bar" style="height: 25%;">
+                    <div class="bar-value">25%</div>
+                    <div class="bar-label">20% Loss</div>
+                </div>
+                <div class="bar" style="height: 43%;">
+                    <div class="bar-value">43%</div>
+                    <div class="bar-label">30% Loss</div>
+                </div>
+                <div class="bar" style="height: 67%;">
+                    <div class="bar-value">67%</div>
+                    <div class="bar-label">40% Loss</div>
+                </div>
+                <div class="bar" style="height: 100%;">
+                    <div class="bar-value">100%</div>
+                    <div class="bar-label">50% Loss</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================
+         TRADING STRATEGIES
+    ======================================== -->
+    <section class="section" id="strategies">
+        <div class="section-header">
+            <span class="section-badge">Methodologies</span>
+            <h2 class="section-title">Professional Trading Strategies</h2>
+            <p class="section-description">
+                Proven methodologies used by institutional traders
+            </p>
+        </div>
+
+        <div class="strategy-grid">
+            <div class="strategy-card">
+                <div class="strategy-header">
+                    <div class="strategy-number">01</div>
+                    <div class="strategy-title">Trend Following</div>
+                </div>
+                <p class="strategy-description">
+                    Identify and trade in the direction of established market trends using moving averages, 
+                    trendlines, and momentum indicators.
+                </p>
+                <ul class="strategy-points">
+                    <li>Wait for trend confirmation before entry</li>
+                    <li>Use 50/200 day MA crossovers</li>
+                    <li>Enter on pullbacks to trend</li>
+                    <li>Exit when trend structure breaks</li>
+                </ul>
+            </div>
+
+            <div class="strategy-card">
+                <div class="strategy-header">
+                    <div class="strategy-number">02</div>
+                    <div class="strategy-title">Swing Trading</div>
+                </div>
+                <p class="strategy-description">
+                    Capture short to medium-term price movements by holding positions for days to weeks, 
+                    targeting 5-20% gains per trade.
+                </p>
+                <ul class="strategy-points">
+                    <li>Hold positions 2-10 days typically</li>
+                    <li>Use daily charts for analysis</li>
+                    <li>Target support/resistance levels</li>
+                    <li>Set stops below recent swing lows</li>
+                </ul>
+            </div>
+
+            <div class="strategy-card">
+                <div class="strategy-header">
+                    <div class="strategy-number">03</div>
+                    <div class="strategy-title">Breakout Trading</div>
+                </div>
+                <p class="strategy-description">
+                    Enter positions when price breaks through significant support or resistance levels 
+                    with strong volume confirmation.
+                </p>
+                <ul class="strategy-points">
+                    <li>Identify consolidation patterns</li>
+                    <li>Wait for volume spike on breakout</li>
+                    <li>Enter immediately after breakout</li>
+                    <li>Stop loss below breakout level</li>
+                </ul>
+            </div>
+
+            <div class="strategy-card">
+                <div class="strategy-header">
+                    <div class="strategy-number">04</div>
+                    <div class="strategy-title">Mean Reversion</div>
+                </div>
+                <p class="strategy-description">
+                    Buy oversold assets expecting them to return to average price levels, or sell overbought 
+                    assets expecting decline to mean.
+                </p>
+                <ul class="strategy-points">
+                    <li>Use RSI < 30 for oversold signals</li>
+                    <li>Trade in range-bound markets</li>
+                    <li>Target return to moving average</li>
+                    <li>Avoid in strong trending markets</li>
+                </ul>
+            </div>
+
+            <div class="strategy-card">
+                <div class="strategy-header">
+                    <div class="strategy-number">05</div>
+                    <div class="strategy-title">Position Trading</div>
+                </div>
+                <p class="strategy-description">
+                    Long-term strategy holding positions for weeks to months, based on fundamental analysis 
+                    and macroeconomic trends.
+                </p>
+                <ul class="strategy-points">
+                    <li>Focus on company fundamentals</li>
+                    <li>Use weekly/monthly charts</li>
+                    <li>Target 50-200% returns</li>
+                    <li>Wide stops (10-20% typically)</li>
+                </ul>
+            </div>
+
+            <div class="strategy-card">
+                <div class="strategy-header">
+                    <div class="strategy-number">06</div>
+                    <div class="strategy-title">Momentum Trading</div>
+                </div>
+                <p class="strategy-description">
+                    Capitalize on strong price momentum in either direction, riding the wave until 
+                    momentum shows signs of exhaustion.
+                </p>
+                <ul class="strategy-points">
+                    <li>Trade high relative strength stocks</li>
+                    <li>Use MACD for momentum confirmation</li>
+                    <li>Look for volume acceleration</li>
+                    <li>Exit on momentum divergence</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================
+         COMPARISON TABLE
+    ======================================== -->
+    <section class="section" id="analysis">
+        <div class="section-header">
+            <span class="section-badge">Analysis</span>
+            <h2 class="section-title">Trading Approach Comparison</h2>
+            <p class="section-description">
+                Understanding different trading timeframes and methodologies
+            </p>
+        </div>
+
+        <table class="comparison-table">
+            <thead>
+                <tr>
+                    <th>Strategy</th>
+                    <th>Timeframe</th>
+                    <th>Holding Period</th>
+                    <th>Profit Target</th>
+                    <th>Risk Level</th>
+                    <th>Skill Required</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Day Trading</strong></td>
+                    <td>1-15 min charts</td>
+                    <td>Minutes to hours</td>
+                    <td>0.5-2%</td>
+                    <td><span class="table-badge badge-short">High</span></td>
+                    <td>Advanced</td>
+                </tr>
+                <tr>
+                    <td><strong>Swing Trading</strong></td>
+                    <td>1hr - Daily charts</td>
+                    <td>2-10 days</td>
+                    <td>5-20%</td>
+                    <td><span class="table-badge badge-short">Medium</span></td>
+                    <td>Intermediate</td>
+                </tr>
+                <tr>
+                    <td><strong>Position Trading</strong></td>
+                    <td>Daily - Weekly charts</td>
+                    <td>Weeks to months</td>
+                    <td>50-200%</td>
+                    <td><span class="table-badge badge-long">Low-Med</span></td>
+                    <td>Intermediate</td>
+                </tr>
+                <tr>
+                    <td><strong>Trend Following</strong></td>
+                    <td>Daily charts</td>
+                    <td>Weeks to months</td>
+                    <td>20-100%</td>
+                    <td><span class="table-badge badge-long">Low</span></td>
+                    <td>Beginner-Int</td>
+                </tr>
+                <tr>
+                    <td><strong>Scalping</strong></td>
+                    <td>1-5 min charts</td>
+                    <td>Seconds to minutes</td>
+                    <td>0.1-0.5%</td>
+                    <td><span class="table-badge badge-short">Very High</span></td>
+                    <td>Expert</td>
+                </tr>
+                <tr>
+                    <td><strong>Buy & Hold</strong></td>
+                    <td>Monthly+ charts</td>
+                    <td>Years</td>
+                    <td>100-500%</td>
+                    <td><span class="table-badge badge-long">Very Low</span></td>
+                    <td>Beginner</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <!-- ========================================
+         TRADING PROCESS TIMELINE
+    ======================================== -->
+    <section class="section">
+        <div class="section-header">
+            <span class="section-badge">Process</span>
+            <h2 class="section-title">Professional Trading Workflow</h2>
+            <p class="section-description">
+                Step-by-step process for executing disciplined trades
+            </p>
+        </div>
+
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-number">1</div>
+                <div class="timeline-content">
+                    <div class="timeline-title">Market Analysis</div>
+                    <div class="timeline-description">
+                        Conduct comprehensive market analysis using technical and fundamental data. 
+                        Identify potential opportunities that align with your trading strategy and market conditions.
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-number">2</div>
+                <div class="timeline-content">
+                    <div class="timeline-title">Setup Identification</div>
+                    <div class="timeline-description">
+                        Wait for high-probability setups that meet your criteria. Confirm signals with 
+                        multiple indicators and timeframes before considering entry.
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-number">3</div>
+                <div class="timeline-content">
+                    <div class="timeline-title">Risk Calculation</div>
+                    <div class="timeline-description">
+                        Calculate position size, stop loss, and target price. Ensure risk-reward ratio 
+                        meets minimum requirements (typically 1:2 or better).
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-number">4</div>
+                <div class="timeline-content">
+                    <div class="timeline-title">Trade Execution</div>
+                    <div class="timeline-description">
+                        Enter position with limit or market order. Immediately place stop-loss order 
+                        to protect capital. Set profit targets or trailing stops.
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-number">5</div>
+                <div class="timeline-content">
+                    <div class="timeline-title">Trade Management</div>
+                    <div class="timeline-description">
+                        Monitor position without over-managing. Move stops to break-even when appropriate. 
+                        Scale out at targets or let winners run with trailing stops.
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-number">6</div>
+                <div class="timeline-content">
+                    <div class="timeline-title">Trade Review</div>
+                    <div class="timeline-description">
+                        Document trade in journal with entry/exit reasons, emotions, and lessons learned. 
+                        Analyze what worked and what didn't to improve future performance.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================
+         KEY METRICS
+    ======================================== -->
+    <section class="section">
+        <div class="section-header">
+            <span class="section-badge">Performance</span>
+            <h2 class="section-title">Essential Trading Metrics</h2>
+            <p class="section-description">
+                Key performance indicators every trader should track
+            </p>
+        </div>
+
+        <div class="metrics-grid">
+            <div class="metric-card">
+                <div class="metric-label">Win Rate</div>
+                <div class="metric-value">55%</div>
+                <div class="metric-change positive">↑ Target: 50-60%</div>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-label">Profit Factor</div>
+                <div class="metric-value">1.8</div>
+                <div class="metric-change positive">↑ Target: > 1.5</div>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-label">Avg Risk:Reward</div>
+                <div class="metric-value">1:2.5</div>
+                <div class="metric-change positive">↑ Target: > 1:2</div>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-label">Max Drawdown</div>
+                <div class="metric-value">-8%</div>
+                <div class="metric-change negative">↓ Target: < -15%</div>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-label">Sharpe Ratio</div>
+                <div class="metric-value">2.1</div>
+                <div class="metric-change positive">↑ Target: > 1.5</div>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-label">Avg Trade</div>
+                <div class="metric-value">+$450</div>
+                <div class="metric-change positive">↑ Consistent</div>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-label">Largest Win</div>
+                <div class="metric-value">$3,200</div>
+                <div class="metric-change">Single trade</div>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-label">Largest Loss</div>
+                <div class="metric-value">-$980</div>
+                <div class="metric-change">Within limits</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================
+         FAQ SECTION
+    ======================================== -->
+    <section class="section" id="faq">
+        <div class="section-header">
+            <span class="section-badge">Knowledge</span>
+            <h2 class="section-title">Frequently Asked Questions</h2>
+            <p class="section-description">
+                Common questions about stock market trading and investing
+            </p>
+        </div>
+
+        <div class="faq-container">
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>What is the difference between investing and trading?</span>
+                    <span class="faq-icon">▼</span>
+                </div>
+                <div class="faq-answer">
+                    Investing typically involves buying and holding assets for long periods (years), focusing on 
+                    fundamental value and company growth. Trading involves shorter timeframes (days to months), 
+                    focusing on technical analysis and price movements. Investors seek gradual wealth accumulation, 
+                    while traders aim for more frequent, smaller gains.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>How much capital do I need to start trading?</span>
+                    <span class="faq-icon">▼</span>
+                </div>
+                <div class="faq-answer">
+                    For pattern day trading in the US, you need a minimum of $25,000 in your account. For swing trading 
+                    or position trading, you can start with $5,000-$10,000, though more capital provides better risk 
+                    management flexibility. Start with an amount you can afford to lose while learning, as most 
+                    beginners experience losses initially.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>What is the most important skill for trading success?</span>
+                    <span class="faq-icon">▼</span>
+                </div>
+                <div class="faq-answer">
+                    Risk management is the most critical skill. Protecting capital through proper position sizing, 
+                    stop-loss placement, and disciplined risk control determines long-term survival and success. 
+                    Many traders with mediocre strategies but excellent risk management outperform those with 
+                    great strategies but poor risk control.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>Should I focus on technical or fundamental analysis?</span>
+                    <span class="faq-icon">▼</span>
+                </div>
+                <div class="faq-answer">
+                    It depends on your trading timeframe. Day traders and swing traders primarily use technical 
+                    analysis since fundamentals don't change hour-to-hour. Position traders and investors should 
+                    use both: fundamentals to identify strong companies, and technicals to time entry and exit. 
+                    The best approach integrates both analyses.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>How do I handle losing trades emotionally?</span>
+                    <span class="faq-icon">▼</span>
+                </div>
+                <div class="faq-answer">
+                    Accept that losses are inevitable and part of trading. Pre-define your risk before entering 
+                    trades, so losses are expected and manageable. Maintain a trading journal to process emotions 
+                    objectively. Take breaks after consecutive losses. Remember that even professional traders 
+                    typically have 40-60% losing trades - their edge comes from cutting losses quickly and 
+                    letting winners run.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>What are the biggest mistakes new traders make?</span>
+                    <span class="faq-icon">▼</span>
+                </div>
+                <div class="faq-answer">
+                    Common mistakes include: risking too much per trade (>2%), overtrading, not using stop losses, 
+                    revenge trading after losses, trading without a plan, using too much leverage, ignoring risk 
+                    management, chasing performance, and failing to maintain a trading journal. Education and 
+                    discipline are essential before risking real capital.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================
+         FOOTER
+    ======================================== -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>About TradeMaster Pro</h3>
+                <p style="color: var(--text-secondary); line-height: 1.8;">
+                    Professional stock market education platform providing comprehensive training 
+                    on trading concepts, risk management, and technical analysis.
+                </p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="#concepts">Core Concepts</a></li>
+                    <li><a href="#calculators">Trading Tools</a></li>
+                    <li><a href="#strategies">Strategies</a></li>
+                    <li><a href="#faq">FAQ</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Resources</h3>
+                <ul class="footer-links">
+                    <li><a href="#">Trading Guide</a></li>
+                    <li><a href="#">Risk Framework</a></li>
+                    <li><a href="#">Technical Analysis</a></li>
+                    <li><a href="#">Market Data</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Legal</h3>
+                <ul class="footer-links">
+                    <li><a href="#">Terms of Service</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Disclaimer</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2024 TradeMaster Pro. For educational purposes only. Not financial advice. Trading involves risk of loss.</p>
+        </div>
+    </footer>
+
+    <!-- ========================================
+         JAVASCRIPT
+    ======================================== -->
+    <script>
+        // ========================================
+        // NAVBAR SCROLL EFFECT
+        // ========================================
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // ========================================
+        // P&L CALCULATOR
+        // ========================================
+        function calculatePL() {
+            const shares = parseFloat(document.getElementById('pl-shares').value);
+            const entry = parseFloat(document.getElementById('pl-entry').value);
+            const exit = parseFloat(document.getElementById('pl-exit').value);
+
+            if (isNaN(shares) || isNaN(entry) || isNaN(exit) || shares <= 0 || entry <= 0 || exit <= 0) {
+                alert('Please enter valid positive numbers for all fields');
+                return;
+            }
+
+            const totalCost = shares * entry;
+            const totalRevenue = shares * exit;
+            const pl = totalRevenue - totalCost;
+            const percentage = (pl / totalCost * 100).toFixed(2);
+            const perShare = (exit - entry).toFixed(2);
+
+            document.getElementById('pl-cost').textContent = '$' + totalCost.toFixed(2);
+            document.getElementById('pl-revenue').textContent = '$' + totalRevenue.toFixed(2);
+            document.getElementById('pl-value').textContent = (pl >= 0 ? '+' : '') + '$' + Math.abs(pl).toFixed(2);
+            document.getElementById('pl-percent').textContent = (pl >= 0 ? '+' : '') + percentage + '%';
+            document.getElementById('pl-pershare').textContent = (pl >= 0 ? '+' : '') + '$' + perShare;
+
+            const valueEl = document.getElementById('pl-value');
+            valueEl.className = pl >= 0 ? 'result-value profit' : 'result-value loss';
+
+            document.getElementById('pl-result').classList.add('show');
+        }
+
+        // ========================================
+        // POSITION SIZING CALCULATOR
+        // ========================================
+        function calculatePosition() {
+            const balance = parseFloat(document.getElementById('ps-balance').value);
+            const riskPct = parseFloat(document.getElementById('ps-risk').value);
+            const entry = parseFloat(document.getElementById('ps-entry').value);
+            const stop = parseFloat(document.getElementById('ps-stop').value);
+
+            if (isNaN(balance) || isNaN(riskPct) || isNaN(entry) || isNaN(stop)) {
+                alert('Please enter valid numbers for all fields');
+                return;
+            }
+
+            if (balance <= 0 || riskPct <= 0 || entry <= 0 || stop <= 0) {
+                alert('All values must be positive');
+                return;
+            }
+
+            if (stop >= entry) {
+                alert('Stop loss must be below entry price');
+                return;
+            }
+
+            const riskAmount = balance * (riskPct / 100);
+            const priceRisk = entry - stop;
+            const shares = Math.floor(riskAmount / priceRisk);
+            const totalCost = shares * entry;
+            const portfolioPct = (totalCost / balance * 100).toFixed(2);
+
+            document.getElementById('ps-shares').textContent = shares.toLocaleString();
+            document.getElementById('ps-riskamt').textContent = '$' + riskAmount.toFixed(2);
+            document.getElementById('ps-pricerisk').textContent = '$' + priceRisk.toFixed(2);
+            document.getElementById('ps-cost').textContent = '$' + totalCost.toFixed(2);
+            document.getElementById('ps-portfolio').textContent = portfolioPct + '%';
+
+            document.getElementById('ps-result').classList.add('show');
+        }
+
+        // ========================================
+        // RISK-REWARD CALCULATOR
+        // ========================================
+        function calculateRR() {
+            const entry = parseFloat(document.getElementById('rr-entry').value);
+            const stop = parseFloat(document.getElementById('rr-stop').value);
+            const target = parseFloat(document.getElementById('rr-target').value);
+
+            if (isNaN(entry) || isNaN(stop) || isNaN(target)) {
+                alert('Please enter valid numbers for all fields');
+                return;
+            }
+
+            if (stop >= entry) {
+                alert('Stop loss must be below entry price');
+                return;
+            }
+
+            if (target <= entry) {
+                alert('Target must be above entry price');
+                return;
+            }
+
+            const risk = entry - stop;
+            const reward = target - entry;
+            const ratio = reward / risk;
+            const riskPct = (risk / entry * 100).toFixed(2);
+            const rewardPct = (reward / entry * 100).toFixed(2);
+
+            document.getElementById('rr-ratio').textContent = '1:' + ratio.toFixed(2);
+            document.getElementById('rr-risk').textContent = '$' + risk.toFixed(2);
+            document.getElementById('rr-reward').textContent = '$' + reward.toFixed(2);
+            document.getElementById('rr-riskpct').textContent = riskPct + '%';
+            document.getElementById('rr-rewardpct').textContent = rewardPct + '%';
+
+            const ratioEl = document.getElementById('rr-ratio');
+            ratioEl.className = ratio >= 2 ? 'result-value profit' : ratio >= 1.5 ? 'result-value' : 'result-value loss';
+
+            document.getElementById('rr-result').classList.add('show');
+        }
+
+        // ========================================
+        // BREAK-EVEN CALCULATOR
+        // ========================================
+        function calculateBreakEven() {
+            const initial = parseFloat(document.getElementById('be-initial').value);
+            const current = parseFloat(document.getElementById('be-current').value);
+
+            if (isNaN(initial) || isNaN(current) || initial <= 0 || current <= 0) {
+                alert('Please enter valid positive numbers');
+                return;
+            }
+
+            const loss = initial - current;
+            const lossPct = (loss / initial * 100).toFixed(2);
+            const gainNeeded = initial - current;
+            const gainPct = (gainNeeded / current * 100).toFixed(2);
+
+            document.getElementById('be-loss').textContent = '$' + loss.toFixed(2);
+            document.getElementById('be-losspct').textContent = lossPct + '%';
+            document.getElementById('be-gain').textContent = '$' + gainNeeded.toFixed(2);
+            document.getElementById('be-target').textContent = '$' + initial.toFixed(2);
+            document.getElementById('be-percent').textContent = gainPct + '%';
+
+            const percentEl = document.getElementById('be-percent');
+            percentEl.className = loss > 0 ? 'result-value loss' : 'result-value profit';
+
+            document.getElementById('be-result').classList.add('show');
+        }
+
+        // ========================================
+        // FAQ ACCORDION
+        // ========================================
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', () => {
+                const faqItem = question.parentElement;
+                const wasActive = faqItem.classList.contains('active');
+                
+                // Close all items
+                document.querySelectorAll('.faq-item').forEach(item => {
+                    item.classList.remove('active');
+                });
+                
+                // Open clicked item if it wasn't active
+                if (!wasActive) {
+                    faqItem.classList.add('active');
+                }
+            });
+        });
+
+        // ========================================
+        // SMOOTH SCROLL FOR NAVIGATION
+        // ========================================
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const navHeight = document.getElementById('navbar').offsetHeight;
+                    const targetPosition = target.offsetTop - navHeight - 20;
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // ========================================
+        // KEYBOARD SHORTCUTS
+        // ========================================
+        document.addEventListener('keydown', (e) => {
+            // Enter key to calculate in active calculator
+            if (e.key === 'Enter') {
+                const activeElement = document.activeElement;
+                if (activeElement.classList.contains('input-field')) {
+                    const calculator = activeElement.closest('.calculator-card');
+                    const button = calculator.querySelector('.calc-button');
+                    if (button) button.click();
+                }
+            }
+        });
+
+        // ========================================
+        // CONSOLE MESSAGE
+        // ========================================
+        console.log('%c📊 TradeMaster Pro', 'color: #0ea5e9; font-size: 24px; font-weight: bold;');
+        console.log('%cProfessional Stock Market Education Platform', 'color: #64748b; font-size: 14px;');
+        console.log('%c⚠️ For educational purposes only. Not financial advice.', 'color: #f59e0b; font-size: 12px;');
+    </script>
+
+</body>
+</html>
